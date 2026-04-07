@@ -1,0 +1,22 @@
+# ============================================
+# Voxtral Real-time Transcription — Dependencies
+# Python 3.10+ required
+# ============================================
+
+# Mistral AI SDK
+mistralai[realtime]>=1.0.0
+
+# Audio capture
+PyAudio>=0.2.14
+
+# Voice Activity Detection
+webrtcvad>=2.0.10
+
+# Environment & Configuration
+python-dotenv>=1.0.0
+
+# Logging
+loguru>=0.7.2
+
+# Console UI
+rich>=13.7.0

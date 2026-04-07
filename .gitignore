@@ -1,0 +1,17 @@
+.env
+*.env
+__pycache__/
+*.py[cod]
+*.log
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.pem
+*.key
+.DS_Store
+.idea/
+.vscode/
+venv/
+.venv/
