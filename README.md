@@ -19,13 +19,13 @@ This is the run without a key. With a key, each sentence is printed after you pa
 Python 3.12, tested on Windows.
 
 ```bash
-git clone https://github.com/Zlarien/voxtral-realtime-transcription.git && cd voxtral-realtime-transcription
+git clone https://github.com/Zlarien/voxtral-realtime-transcription.git
+cd voxtral-realtime-transcription
 python -m venv .venv
-.venv\Scripts\activate          # Linux: source .venv/bin/activate (install portaudio19-dev first)
-pip install -r requirements.txt
+.venv/Scripts/python -m pip install -r requirements.txt     # Linux: .venv/bin/python (install portaudio19-dev first)
 ```
 
-Then put `MISTRAL_API_KEY` in a `.env` file (or in your environment) and run `python main.py`, or `python main.py --source fr`. Stop with Ctrl+C.
+Then put `MISTRAL_API_KEY` in a `.env` file (or in your environment) and run `.venv/Scripts/python main.py`, or `.venv/Scripts/python main.py --source fr`. Stop with Ctrl+C.
 
 ## How it works
 

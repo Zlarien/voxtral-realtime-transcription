@@ -9,13 +9,13 @@ Un script Python qui écoute le micro et affiche ce que vous dites, phrase par p
 Python 3.12, essayé sous Windows.
 
 ```bash
-git clone https://github.com/Zlarien/voxtral-realtime-transcription.git && cd voxtral-realtime-transcription
+git clone https://github.com/Zlarien/voxtral-realtime-transcription.git
+cd voxtral-realtime-transcription
 python -m venv .venv
-.venv\Scripts\activate          # Linux : source .venv/bin/activate (installer portaudio19-dev avant)
-pip install -r requirements.txt
+.venv/Scripts/python -m pip install -r requirements.txt     # Linux : .venv/bin/python (installer portaudio19-dev avant)
 ```
 
-Mettez `MISTRAL_API_KEY` dans un fichier `.env`, puis lancez `python main.py`, ou `python main.py --source fr` pour fixer la langue. Ctrl+C arrête le script. Sans clé, il s'arrête tout de suite et le dit.
+Mettez `MISTRAL_API_KEY` dans un fichier `.env`, puis lancez `.venv/Scripts/python main.py`, ou `.venv/Scripts/python main.py --source fr` pour fixer la langue. Ctrl+C arrête le script. Sans clé, il s'arrête tout de suite et le dit.
 
 ## Comment ça marche
 
