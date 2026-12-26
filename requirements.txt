@@ -4,13 +4,13 @@
 # ============================================
 
 # Mistral AI SDK
-mistralai[realtime]>=1.0.0
+mistralai[realtime]>=1.0.0,<2
 
 # Audio capture
 PyAudio>=0.2.14
 
 # Voice Activity Detection
-webrtcvad>=2.0.10
+webrtcvad-wheels>=2.0.10
 
 # Environment & Configuration
 python-dotenv>=1.0.0

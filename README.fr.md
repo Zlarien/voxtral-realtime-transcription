@@ -1,80 +1,30 @@
-# Transcription Temps Réel Voxtral (Python)
+# Transcription en direct avec Voxtral
 
-[Read English version](README.md)
+Un script Python qui écoute le micro et affiche ce que vous dites, phrase par phrase, avec le modèle Voxtral de Mistral.
 
-Transcription micro en temps réel avec **Mistral Voxtral Mini Transcribe V2**.
+[English version](README.md)
 
-## Fonctionnalités
+## Essayer
 
-- Capture micro temps réel avec `PyAudio`
-- Détection d'activité vocale (VAD) avec `webrtcvad`
-- Pipeline asynchrone pour réduire la latence
-- Stratégie de retry robuste en cas d'erreurs API temporaires
-- Paramétrage orienté sécurité (`.env`, `.gitignore`, pas de logs de secrets)
-
-## Architecture
-
-```text
-Microphone -> Segmentation VAD -> Transcription Voxtral -> Affichage terminal
-```
-
-Modules principaux :
-
-- `audio_capture.py` : capture micro + segmentation VAD
-- `transcriber.py` : appels API Voxtral + retries
-- `pipeline.py` : orchestration asynchrone
-- `main.py` : point d'entrée CLI + arrêt propre
-
-## Prérequis
-
-- Python 3.10+
-- PortAudio (nécessaire pour PyAudio)
-- Clé API Mistral
-
-## Installation
+Python 3.12, essayé sous Windows.
 
 ```bash
+git clone https://github.com/Zlarien/voxtral-realtime-transcription.git && cd voxtral-realtime-transcription
 python -m venv .venv
-source .venv/bin/activate  # Linux/macOS
-# .venv\Scripts\activate   # Windows PowerShell
-
+.venv\Scripts\activate          # Linux : source .venv/bin/activate (installer portaudio19-dev avant)
 pip install -r requirements.txt
 ```
 
-## Configuration
+Mettez `MISTRAL_API_KEY` dans un fichier `.env`, puis lancez `python main.py`, ou `python main.py --source fr` pour fixer la langue. Ctrl+C arrête le script. Sans clé, il s'arrête tout de suite et le dit.
 
-```bash
-cp .env.example .env
-```
+## Comment ça marche
 
-Configurer dans `.env` :
+Le micro est découpé en phrases par un détecteur de voix. Chaque phrase part à l'API de Mistral, avec trois essais en cas d'erreur, et le texte s'affiche dans le terminal.
 
-- `MISTRAL_API_KEY`
-- `SOURCE_LANGUAGE` (optionnel, sinon auto-détection)
+À lire d'abord : [pipeline.py](pipeline.py), [audio_capture.py](audio_capture.py), [transcriber.py](transcriber.py).
 
-## Utilisation
+## Limites
 
-```bash
-python main.py
-python main.py --source fr
-python main.py --verbose
-```
-
-Arrêt propre avec `Ctrl+C`.
-
-## Notes sécurité
-
-- Ne jamais commit le fichier `.env` ni une clé API.
-- Si un token fuite, le révoquer/rotater immédiatement.
-- Ne pas logger les headers ou payloads sensibles en debug.
-- Les segments audio capturés sont envoyés à l'API Mistral pour transcription.
-
-## Dépannage
-
-- **Erreur d'installation PyAudio** : installer PortAudio d'abord.
-- **Pas d'entrée micro** : vérifier le périphérique d'entrée par défaut / permissions.
-- **429 ou erreurs temporaires API** : retries automatiques avec backoff.
-
-## Licence
-
-MIT (ou votre licence préférée).
+- Le son part chez Mistral : rien ne marche hors ligne.
+- Le texte arrive après chaque pause, pas mot par mot.
+- Aucun test automatique, et aucune transcription vérifiée avec une vraie clé et un vrai micro pour cette page.
